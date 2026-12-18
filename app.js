@@ -18,7 +18,7 @@
   }
   function renderPreviews() {
     selectedArea.hidden = selected.length === 0;
-    $("#selectedCount").textContent = `${selected.length} selected`;
+    $("#selectedCount").textContent = `${selected.length} dipilih`;
     previewGrid.innerHTML = "";
     selected.forEach((file, index) => {
       const url = URL.createObjectURL(file);
@@ -35,12 +35,12 @@
     const maxBytes = (Number(cfg.MAX_FILE_MB) || 15) * 1024 * 1024;
     const maxCount = Number(cfg.MAX_FILES_PER_UPLOAD) || 12;
     const valid = Array.from(list || []).filter(file => {
-      if (!file.type.startsWith("image/") && !file.type.startsWith("video/")) { toast(`${file.name}: unsupported file type`); return false; }
+      if (!file.type.startsWith("image/") && !file.type.startsWith("video/")) { toast(`${file.name}: jenis fail tidak disokong`); return false; }
       if (file.size > maxBytes) { toast(`${file.name}: exceeds ${cfg.MAX_FILE_MB || 15} MB`); return false; }
       return true;
     });
     selected = [...selected, ...valid].slice(0, maxCount);
-    if (Array.from(list || []).length > maxCount) toast(`Maximum ${maxCount} files per upload.`);
+    if (Array.from(list || []).length > maxCount) toast(`Maksimum ${maxCount} fail untuk setiap perkongsian.`);
     renderPreviews();
   }
   $("#browseBtn").addEventListener("click", () => fileInput.click());
@@ -65,12 +65,12 @@
     const response = await fetch(cfg.API_URL, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload), redirect:"follow" });
     if (!response.ok) throw new Error(`Upload failed (${response.status})`);
     const result = await response.json();
-    if (!result.success) throw new Error(result.error || "Upload failed");
+    if (!result.success) throw new Error(result.error || "Muat naik gagal");
     return result.item;
   }
   uploadBtn.addEventListener("click", async () => {
     if (!selected.length) return;
-    if (!apiReady()) { setStatus("Connect your Apps Script URL in config.js before uploading."); return; }
+    if (!apiReady()) { setStatus("Sambungkan URL Apps Script dalam config.js sebelum berkongsi."); return; }
     const files = [...selected], name = $("#guestName").value.trim();
     uploadBtn.disabled = true; uploadBtn.textContent = "Sharing…";
     try {
@@ -79,11 +79,12 @@
         await uploadOne(files[i], name);
       }
       selected = []; renderPreviews(); $("#guestName").value = "";
-      setStatus("Your memories have been shared! Thank you for being part of our special day.", 100);
-      toast("Your memories have been shared ♡");
+      setStatus("Kenangan anda telah dikongsi! Terima kasih kerana menjadi sebahagian daripada hari istimewa kami.", 100);
+      toast("Kenangan anda berjaya dikongsi ♡");
+      closeUpload();
       await loadGallery();
     } catch (error) {
-      setStatus(error.message || "Something went wrong. Please try again.");
+      setStatus(error.message || "Ada masalah. Sila cuba sekali lagi.");
     } finally {
       uploadBtn.disabled = false; uploadBtn.innerHTML = 'Share memories <span>↗</span>';
     }
@@ -91,7 +92,7 @@
 
   async function loadGallery() {
     if (!apiReady()) {
-      $("#galleryCount").textContent = "Gallery setup required";
+      $("#galleryCount").textContent = "Galeri belum disediakan";
       $("#galleryGrid").innerHTML = '<div class="gallery-empty"><span class="empty-flower">✳</span><p>Connect Apps Script to start collecting memories.</p></div>';
       return;
     }
@@ -99,11 +100,11 @@
       const url = new URL(cfg.API_URL); url.searchParams.set("action","gallery"); url.searchParams.set("t",Date.now());
       const response = await fetch(url.toString(), {cache:"no-store"});
       const result = await response.json();
-      if (!result.success) throw new Error(result.error || "Unable to load gallery");
+      if (!result.success) throw new Error(result.error || "Tidak dapat memuatkan galeri");
       galleryItems = result.items || [];
       renderGallery();
     } catch (error) {
-      $("#galleryCount").textContent = "Gallery unavailable";
+      $("#galleryCount").textContent = "Galeri tidak tersedia";
       $("#galleryGrid").innerHTML = `<div class="gallery-empty"><span class="empty-flower">✳</span><p>${escapeHTML(error.message)}. Please refresh.</p></div>`;
     }
   }
@@ -119,9 +120,9 @@
       const media = document.createElement(isVideo ? "video" : "img");
       media.src = item.thumbnailUrl || item.viewUrl; media.loading = "lazy";
       if (isVideo) { media.muted = true; media.playsInline = true; media.controls = false; }
-      const tag = document.createElement("span"); tag.className = "media-tag"; tag.textContent = isVideo ? "VIDEO" : "PHOTO";
+      const tag = document.createElement("span"); tag.className = "media-tag"; tag.textContent = isVideo ? "VIDEO" : "FOTO";
       const meta = document.createElement("div"); meta.className = "item-meta";
-      const who = document.createElement("span"); who.textContent = item.guestName || "A wedding guest";
+      const who = document.createElement("span"); who.textContent = item.guestName || "Tetamu majlis";
       const date = document.createElement("span"); date.textContent = item.dateLabel || "";
       meta.append(who,date); card.append(media,tag,meta);
       card.addEventListener("click", () => openLightbox(index)); grid.append(card);
@@ -133,7 +134,7 @@
     const media = document.createElement(isVideo ? "video" : "img");
     media.src = item.viewUrl; if (isVideo) { media.controls = true; media.autoplay = true; }
     content.append(media);
-    $("#lightboxCaption").textContent = `${item.guestName || "A wedding guest"}${item.dateLabel ? " · " + item.dateLabel : ""}`;
+    $("#lightboxCaption").textContent = `${item.guestName || "Tetamu majlis"}${item.dateLabel ? " · " + item.dateLabel : ""}`;
     $("#lightbox").classList.add("open"); $("#lightbox").setAttribute("aria-hidden","false");
   }
   function closeLightbox() { $("#lightbox").classList.remove("open"); $("#lightbox").setAttribute("aria-hidden","true"); $("#lightboxContent").innerHTML = ""; }
@@ -144,6 +145,14 @@
   $("#lightbox").addEventListener("click",e => { if (e.target.id === "lightbox") closeLightbox(); });
   document.addEventListener("keydown",e => { if(e.key==="Escape") closeLightbox(); if(e.key==="ArrowLeft" && $("#lightbox").classList.contains("open")) moveLightbox(-1); if(e.key==="ArrowRight" && $("#lightbox").classList.contains("open")) moveLightbox(1); });
   $("#refreshBtn").addEventListener("click",loadGallery);
+
+
+  const uploadOverlay = $("#uploadOverlay");
+  function openUpload() { uploadOverlay.classList.add("open"); uploadOverlay.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden"; }
+  function closeUpload() { uploadOverlay.classList.remove("open"); uploadOverlay.setAttribute("aria-hidden","true"); document.body.style.overflow=""; }
+  $("#openUploadBtn").addEventListener("click", openUpload);
+  $("#closeUploadBtn").addEventListener("click", closeUpload);
+  uploadOverlay.addEventListener("click", e => { if (e.target === uploadOverlay) closeUpload(); });
 
   const observer = new IntersectionObserver(entries => entries.forEach(entry => { if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}}),{threshold:.12});
   document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
