@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dcebf2">
+  <meta name="description" content="Share and relive the wedding memories of Mahmod & Roslina.">
+  <title>Wedding Moments — Mahmod & Roslina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement"><span class="tiny-dot"></span> A DAY TO REMEMBER · 19 DECEMBER 2026</div>
+  <header class="site-header">
+    <a class="wordmark" href="#home" aria-label="Wedding Moments home">W<span>·</span>M</a>
+    <nav aria-label="Main navigation">
+      <a href="#share">Share a moment</a>
+      <a href="#gallery">The gallery</a>
+    </nav>
+    <a class="header-link" href="#gallery">View memories <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-photo" role="img" aria-label="Soft romantic wedding scene"></div>
+      <div class="hero-wash"></div>
+      <div class="hero-content reveal">
+        <p class="eyebrow light">TOGETHER WITH OUR FAMILIES</p>
+        <h1>Our Wedding<br><em>Memories</em></h1>
+        <div class="hero-rule"></div>
+        <p class="couple">Mahmod <span>&</span> Roslina</p>
+        <p class="hero-date">19 December 2026 <i>·</i> A little forever begins</p>
+        <p class="hero-copy">Every moment becomes a beautiful memory.<br>Help us keep the moments we may have missed.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#share">Share your memories <span>↗</span></a>
+          <a class="text-link light-link" href="#gallery">Explore gallery <span>↓</span></a>
+        </div>
+      </div>
+      <div class="hero-side-note">A COLLECTION OF OUR FAVOURITE PEOPLE & MOMENTS</div>
+      <div class="hero-bottom"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span></div>
+    </section>
+
+    <section class="intro section-pad">
+      <div class="intro-index">01 / THE CELEBRATION</div>
+      <div class="intro-content reveal">
+        <p class="eyebrow">OUR DAY, THROUGH YOUR EYES</p>
+        <h2>The best moments are<br><em>the ones we share.</em></h2>
+        <p class="intro-copy">A photograph, a little laughter, a moment between friends. We would love to see our special day through your eyes. Upload your photos and videos, and let every guest relive the celebration together.</p>
+      </div>
+      <div class="intro-stamp">WITH<br>LOVE <span>✳</span></div>
+    </section>
+
+    <section class="share-section section-pad" id="share">
+      <div class="section-heading reveal">
+        <div><p class="eyebrow">02 / ADD TO OUR STORY</p><h2>Share a <em>moment.</em></h2></div>
+        <p class="section-aside">No account needed.<br>Just choose, upload & share.</p>
+      </div>
+      <div class="upload-layout">
+        <div class="upload-copy reveal">
+          <span class="step-number">01</span>
+          <h3>Your view<br>of our day.</h3>
+          <p>Have a lovely photo or video from the celebration? Add it to our shared album. Your memories will appear in the gallery for everyone to enjoy.</p>
+          <div class="upload-note"><span>♡</span> Thank you for being part of our day.</div>
+        </div>
+        <div class="upload-panel reveal">
+          <div class="dropzone" id="dropzone">
+            <input id="fileInput" type="file" accept="image/*,video/*" multiple hidden>
+            <div class="upload-symbol">↑</div>
+            <h3>Drop your memories here</h3>
+            <p>or <button class="inline-button" id="browseBtn" type="button">browse your device</button></p>
+            <span class="file-hint">PHOTOS & VIDEOS · MAX 15 MB EACH</span>
+            <button class="camera-button" id="cameraBtn" type="button">Take a photo <span>↗</span></button>
+          </div>
+          <div class="selected-area" id="selectedArea" hidden>
+            <div class="selected-head"><span id="selectedCount">0 selected</span><button id="clearBtn" class="quiet-button" type="button">Clear all</button></div>
+            <div class="preview-grid" id="previewGrid"></div>
+            <div class="upload-footer">
+              <label class="name-label" for="guestName">Your name <span>(optional)</span></label>
+              <input id="guestName" class="name-input" maxlength="50" placeholder="e.g. Aina & family">
+              <button class="button button-blue" id="uploadBtn" type="button">Share memories <span>↗</span></button>
+            </div>
+            <div class="upload-status" id="uploadStatus" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+      <div class="gallery-top section-pad">
+        <div class="section-heading reveal">
+          <div><p class="eyebrow">03 / OUR SHARED ALBUM</p><h2>Seen through<br><em>your eyes.</em></h2></div>
+          <p class="section-aside">A little collection of moments<br>from everyone who was there.</p>
+        </div>
+        <div class="gallery-toolbar">
+          <div><span class="live-dot"></span><span id="galleryCount">Loading memories</span></div>
+          <button id="refreshBtn" class="refresh-button" type="button">↻ <span>Refresh gallery</span></button>
+        </div>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-empty"><span class="empty-flower">✳</span><p>Gathering the memories...</p></div>
+      </div>
+      <div class="gallery-bottom"><span>MAHMOD & ROSLINA</span><span>MADE OF MOMENTS, KEPT FOREVER</span></div>
+    </section>
+  </main>
+
+  <footer class="footer section-pad">
+    <div class="footer-mark">M <span>&</span> R</div>
+    <p>Thank you for making our day unforgettable.</p>
+    <span class="footer-date">19 · 12 · 2026</span>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous">‹</button>
+    <div class="lightbox-content" id="lightboxContent"></div>
+    <button class="lightbox-next" id="lightboxNext" aria-label="Next">›</button>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
